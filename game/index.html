@@ -228,19 +228,19 @@ const CLASSES = {
   blade:  {name:'Kael',  title:'Banner Blade',  icon:'🗡', hp:30, atk:10, def:4, move:4, range:[1,1],
            colors:['#1f7a6d','#37c8b4','#e8b64c'],
            skill:{name:'Whirlwind', cd:3, desc:'Strike every adjacent enemy for 75% damage. No counter.'}},
-  archer: {name:'Lyra',  title:'Thorn Archer',  icon:'🏹', hp:22, atk:9,  def:2, move:5, range:[2,3],
+  archer: {name:'Lyra',  title:'Thorn Archer',  icon:'🏹', hp:24, atk:9,  def:2, move:5, range:[2,3],
            colors:['#3d6b2f','#7ed957','#e8e3c8'],
            skill:{name:'Piercing Shot', cd:3, desc:'Shoot through a straight line up to 4 tiles, hitting every enemy in it.'}},
-  mage:   {name:'Mira',  title:'Embermage',     icon:'🔥', hp:20, atk:12, def:1, move:4, range:[1,2],
+  mage:   {name:'Mira',  title:'Embermage',     icon:'🔥', hp:22, atk:12, def:1, move:4, range:[1,2],
            colors:['#6e2a8a','#ff7a33','#ffd23c'],
            skill:{name:'Meteor', cd:4, desc:'Call a meteor onto a 3×3 patch (range 2–3). Enemies on ember take +4.'}},
   cleric: {name:'Tobin', title:'Lantern Cleric',icon:'🏮', hp:24, atk:7,  def:3, move:4, range:[1,1],
            colors:['#8a7a4a','#f3e9d2','#e8b64c'],
-           skill:{name:'Mend', cd:2, desc:'Heal an ally within 2 tiles for 13 HP.'}},
+           skill:{name:'Mend', cd:2, desc:'Heal an ally within 2 tiles for 15 HP.'}},
   husk:   {name:'Husk',     title:'Ashen Brute',   icon:'🪓', hp:26, atk:10, def:3, move:3, range:[1,1], colors:['#7a2b2b','#c0392b','#5c1a1a']},
   skitter:{name:'Skitter',  title:'Cinder Skitter',icon:'🦂', hp:16, atk:8,  def:1, move:6, range:[1,1], colors:['#8a4a1b','#e67e22','#5c2e0e']},
   spitter:{name:'Spitter',  title:'Gloom Spitter', icon:'🕷', hp:18, atk:9,  def:1, move:4, range:[2,3], colors:['#3a2a6e','#7d5ba6','#241708']},
-  cultist:{name:'Cultist',  title:'Ash Cultist',   icon:'🕯', hp:19, atk:11, def:1, move:4, range:[1,2], colors:['#4a1a4a','#b04a8a','#2a0e2a']},
+  cultist:{name:'Cultist',  title:'Ash Cultist',   icon:'🕯', hp:19, atk:10, def:1, move:4, range:[1,2], colors:['#4a1a4a','#b04a8a','#2a0e2a']},
   warlord:{name:'Vharok',   title:'Ashen Warlord', icon:'👹', hp:44, atk:13, def:5, move:4, range:[1,1], colors:['#5c0e0e','#e5484d','#e8b64c'], boss:true},
 };
 
@@ -527,7 +527,7 @@ async function useSkill(u, t){
     }
   } else if (u.cls==='cleric'){
     banner('MEND','');
-    const h=t.unit; const amt=Math.min(13,h.maxhp-h.hp);
+    const h=t.unit; const amt=Math.min(15,h.maxhp-h.hp);
     h.hp+=amt; addFloater(h.x,h.y,'+'+amt,'#7ed957'); burst(h.x,h.y,'#7ed957',18);
     log(`<b>Tobin</b> mends <b>${h.name}</b> for <b>${amt}</b>.`,'good'); sfx('heal');
     await wait(420);
